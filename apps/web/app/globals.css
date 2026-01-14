@@ -1,0 +1,9 @@
+/* Basisglobal CSS for neutral layout */
+:root {
+  color-scheme: light;
+  font-family: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+}
