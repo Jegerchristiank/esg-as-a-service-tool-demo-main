@@ -91,4 +91,6 @@
 - 2025-03-22: Efter nye workspaces, kør `pnpm install` for at hydrere symlinks.
 - 2025-03-24: ESLint config-fejl løses ved `pnpm install` før `pnpm -w run lint && pnpm -w run typecheck && pnpm -w run test`.
 - 2025-10-10: React-PDF `View`-stile må ikke modtage `null` i array-sammensætning; brug conditionelle spreads eller dedikerede klasser.
-
+- 2026-01-20: `pnpm env use --global` fejler hvis Node er installeret via andre værktøjer; brug `corepack prepare pnpm@10.17.1 --activate` i onboarding.
+- 2026-01-20: `pnpm --filter @org/web dev -- --hostname ...` bliver tolket som project dir i Next; brug `HOST`/`PORT` env vars eller undgå `--`.
+- 2026-01-20: `pnpm dev` kræver en `dev` task i `turbo.json`; backend kan nu starte lokalt uden Postgres ved fil-lagring når `PERSISTENCE_DATABASE_URL` mangler.

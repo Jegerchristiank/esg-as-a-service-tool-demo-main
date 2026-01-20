@@ -35,9 +35,10 @@ Alle tabeller styres via `DatabaseRepository`, som sørger for transaktioner og 
 
 - **Konfiguration**: Sæt følgende miljøvariabler før opstart:
   - `PERSISTENCE_PORT` (default `4010`)
-  - `PERSISTENCE_DATABASE_URL` (PostgreSQL connection string)
+  - `PERSISTENCE_DATABASE_URL` (PostgreSQL connection string; valgfri ved lokal fil-lagring)
   - `PERSISTENCE_DATA_FILE` (sti til JSON-lager, bruges til migrering/fallback)
   - `PERSISTENCE_TOKENS` (kommasepareret liste af tokens)
+  - Hvis `PERSISTENCE_DATABASE_URL` ikke er sat, bruger backend lokal fil-lagring i `PERSISTENCE_DATA_FILE`.
 - **Databaseopsætning**:
   1. Start en PostgreSQL 16 instans (kan gøres via Docker).
   2. Kør `pnpm --filter @org/backend db:generate -- --name <migration-navn>` for at generere migrations.

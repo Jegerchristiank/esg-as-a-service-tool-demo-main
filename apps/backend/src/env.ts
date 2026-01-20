@@ -11,7 +11,7 @@ type TokenDescriptor = {
 
 export type Environment = {
   port: number
-  databaseUrl: string
+  databaseUrl: string | undefined
   dataFile: string
   tokens: TokenDescriptor[]
 }
@@ -50,9 +50,6 @@ const INITIAL_DOCUMENT: WizardPersistenceDocument = {
 export function loadEnvironment(): Environment {
   const port = Number.parseInt(process.env['PERSISTENCE_PORT'] ?? '4010', 10)
   const databaseUrl = process.env['PERSISTENCE_DATABASE_URL']
-  if (!databaseUrl) {
-    throw new Error('PERSISTENCE_DATABASE_URL skal være sat')
-  }
   const dataFile = resolve(
     process.cwd(),
     process.env['PERSISTENCE_DATA_FILE'] ?? './data/wizard-store.json',

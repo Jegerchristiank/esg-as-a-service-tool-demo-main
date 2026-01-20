@@ -1,31 +1,18 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname } from 'node:path'
+import { readFile, writeFile } from 'node:fs/promises'
+
+import { ensureDataFileExists } from '../env'
 
 import type { WizardPersistenceDocument } from './document'
+import type { WizardPersistenceRepository } from './wizardService'
 
-export class FileRepository {
-  constructor(private readonly filePath: string) {}
-
-  async read(): Promise<WizardPersistenceDocument> {
-    try {
-      const raw = readFileSync(this.filePath, 'utf-8')
-      const parsed = JSON.parse(raw) as WizardPersistenceDocument
-      if (!parsed.storage) {
-        throw new Error('Persisted storage mangler i dokumentet')
-      }
-      return parsed
-    } catch (error) {
-      throw new Error(`Kunne ikke læse persistence-fil: ${(error as Error).message}`)
-    }
+export class FileRepository implements WizardPersistenceRepository {
+  constructor(private readonly filePath: string) {
+    ensureDataFileExists(this.filePath)
   }
 
-  async write(document: WizardPersistenceDocument): Promise<void> {
-    try {
-      mkdirSync(dirname(this.filePath), { recursive: true })
-      writeFileSync(this.filePath, JSON.stringify(document, null, 2), 'utf-8')
-    } catch (error) {
-      throw new Error(`Kunne ikke skrive persistence-fil: ${(error as Error).message}`)
-    }
+  async read(): Promise<WizardPersistenceDocument> {
+    const raw = await readFile(this.filePath, 'utf-8')
+    return JSON.parse(raw) as WizardPersistenceDocument
   }
 
   async update(
@@ -33,9 +20,9 @@ export class FileRepository {
       | WizardPersistenceDocument
       | Promise<WizardPersistenceDocument>,
   ): Promise<WizardPersistenceDocument> {
-    const current = await this.read()
-    const next = await mutator(current)
-    await this.write(next)
+    const document = await this.read()
+    const next = await mutator(document)
+    await writeFile(this.filePath, JSON.stringify(next, null, 2), { encoding: 'utf-8' })
     return next
   }
 }

@@ -4,6 +4,7 @@ dist/
 .next/
 .turbo/
 coverage/
+apps/backend/data/
 .DS_Store
 .env
 *.tsbuildinfo

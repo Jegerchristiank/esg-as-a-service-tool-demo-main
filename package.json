@@ -3,7 +3,7 @@
   "private": true,
   "packageManager": "pnpm@10.17.1",
   "scripts": {
-    "dev": "turbo run dev --parallel",
+    "dev": "turbo run dev --parallel --filter @org/backend --filter @org/web",
     "build": "turbo run build",
     "test": "turbo run test",
     "lint": "turbo run lint",
@@ -24,6 +24,11 @@
   "pnpm": {
     "overrides": {
       "typescript": "5.5.4"
-    }
+    },
+    "ignoredBuiltDependencies": [
+      "@vercel/speed-insights",
+      "esbuild",
+      "unrs-resolver"
+    ]
   }
 }

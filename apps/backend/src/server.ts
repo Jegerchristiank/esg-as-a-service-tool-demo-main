@@ -6,6 +6,7 @@ import { Pool } from 'pg'
 import { TokenAuthenticator } from './auth/tokenAuth'
 import { loadEnvironment } from './env'
 import { DatabaseRepository } from './persistence/databaseRepository'
+import { FileRepository } from './persistence/fileRepository'
 import { WizardPersistenceService } from './persistence/wizardService'
 
 import type { PersistedWizardStorage, WizardPersistenceSnapshot } from '@org/shared/wizard/persistence'
@@ -36,8 +37,15 @@ function respond(res: ServerResponse, statusCode: number, payload: unknown): voi
 }
 
 const environment = loadEnvironment()
-const pool = new Pool({ connectionString: environment.databaseUrl })
-const repository = new DatabaseRepository(pool)
+const repository = environment.databaseUrl
+  ? new DatabaseRepository(new Pool({ connectionString: environment.databaseUrl }))
+  : new FileRepository(environment.dataFile)
+
+if (!environment.databaseUrl) {
+  console.warn(
+    `PERSISTENCE_DATABASE_URL not set, using local file storage at ${environment.dataFile}`,
+  )
+}
 const service = new WizardPersistenceService(repository)
 const authenticator = new TokenAuthenticator(environment)
 
@@ -111,7 +119,9 @@ async function shutdown(): Promise<void> {
   console.log('Modtog shutdown-signal, lukker serveren...')
   server.close()
   await once(server, 'close')
-  await repository.dispose()
+  if (repository instanceof DatabaseRepository) {
+    await repository.dispose()
+  }
   console.log('Wizard persistence API lukket')
 }
 

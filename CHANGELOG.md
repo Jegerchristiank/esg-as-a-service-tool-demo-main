@@ -63,6 +63,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ### Changed
+- Local dev: `pnpm dev` now runs the backend + frontend via Turbo dev tasks, and the backend falls back to file storage when `PERSISTENCE_DATABASE_URL` is unset.
 - Opdaterede wizardens profilskifter-tests til at verificere DOM-struktur i stedet for billedsnapshots for at undgå billedfiler i repoet.
 - Skjulte modulnavigationen og statuspanelet, mens virksomhedsprofilen er åben, så stepper-flowets tekst kan brede sig og forblive læsbar.
 - Finjusterede pre-wizard-stepperens layout med smallere primærkolonne, justerede linjehøjder og forbedret reset-knapplacering for at gøre spørgsmålsteksterne lettere at læse.
